@@ -18,7 +18,7 @@ class CafeSeeder extends Seeder
     {
         $facilities = Facility::all();
         $vibes = Vibe::all();
-        $member = User::where('email', 'zeynep.demir@cafexplore.com')->first();
+        $member = User::where('email', 'zi@gmail.com')->first();
 
         $cafes = [
             [

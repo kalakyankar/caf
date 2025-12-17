@@ -8,6 +8,8 @@ use App\Models\Cafe;
 use App\Models\Facility;
 use App\Models\Vibe;
 use Livewire\Component;
+use Livewire\WithFileUploads;
+
 
 class CafeForm extends Component
 {

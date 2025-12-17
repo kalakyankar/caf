@@ -31,22 +31,22 @@ Route::post('/logout', function () {
 // Public Routes
 Route::get('/', CafeList::class)->name('home');
 Route::get('/cafes/{id}', CafeDetail::class)->name('cafe.detail');
-Route::get('/collections', CollectionList::class)->name('collections'); // ← ADD
-Route::get('/collections/{slug}', CollectionDetail::class)->name('collection.detail'); // ← ADD
+Route::get('/collections', CollectionList::class)->name('collections');
+Route::get('/collections/{slug}', CollectionDetail::class)->name('collection.detail');
 
 
 // Protected Routes
 Route::middleware('auth')->group(function () {
     Route::get('/bookmarks', BookmarkList::class)->name('bookmarks'); 
-    Route::get('/profile', UserProfile::class)->name('profile'); // ← ADD
+    Route::get('/profile', UserProfile::class)->name('profile'); 
 
 });
 
 // Admin Routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('admin.dashboard');
-    Route::get('/cafes', CafeManagement::class)->name('admin.cafes');// ← ADD
-    Route::get('/reviews', ReviewModeration::class)->name('admin.reviews'); // ← ADD
-    Route::get('/collections', CollectionManagement::class)->name('admin.collections');// ← ADD
+    Route::get('/cafes', CafeManagement::class)->name('admin.cafes');
+    Route::get('/reviews', ReviewModeration::class)->name('admin.reviews'); 
+    Route::get('/collections', CollectionManagement::class)->name('admin.collections');
 
 });

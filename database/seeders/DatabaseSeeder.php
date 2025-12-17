@@ -10,22 +10,21 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Admin user
+
         User::create([
-            'name' => 'Admin Cafexplore',
-            'email' => 'admin@cafexplore.com',
-            'password' => bcrypt('password'),
+            'name' => 'kale',
+            'email' => 'admin@gmail.com',
+            'password' => bcrypt('123456'),
             'role' => UserRole::ADMIN,
             'bio' => 'Administrator sistem Cafexplore',
         ]);
 
-        // Member user
         User::create([
-            'name' => 'Zeynep Demir',
-            'email' => 'zeynep.demir@cafexplore.com',
+            'name' => 'zi',
+            'email' => 'zi@gmail.com',
             'password' => bcrypt('password'),
             'role' => UserRole::MEMBER,
-            'bio' => 'Penikmat kopi sejati',
+            'bio' => 'Member Cafexplore and No.1 Supporter',
         ]);
 
         $this->call([

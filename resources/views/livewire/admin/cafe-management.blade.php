@@ -1,5 +1,4 @@
 <div>
-    <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 mb-2">Kelola Kafe</h1>
@@ -7,7 +6,7 @@
         </div>
         <button 
             wire:click="createCafe"
-            class="mt-4 md:mt-0 bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
+            class="mt-4 md:mt-0 bg-[#B7B89F] hover:bg-[#94957f] text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
         >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -16,11 +15,10 @@
         </button>
     </div>
 
-    <!-- Stats Tabs -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <button 
             wire:click="$set('statusFilter', 'all')"
-            class="p-4 rounded-lg text-left transition {{ $statusFilter === 'all' ? 'bg-amber-600 text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-gray-50' }}"
+            class="p-4 rounded-lg text-left transition {{ $statusFilter === 'all' ? 'bg-[#B7B89F] text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-gray-50' }}"
         >
             <p class="text-sm font-semibold uppercase opacity-75">Semua</p>
             <p class="text-2xl font-bold mt-1">{{ $stats['all'] }}</p>
@@ -51,20 +49,17 @@
         </button>
     </div>
 
-    <!-- Controls -->
     <div class="bg-white rounded-lg shadow-md p-4 mb-6">
         <div class="flex flex-col md:flex-row gap-4">
-            <!-- Search -->
             <div class="flex-1">
                 <input 
                     type="text" 
                     wire:model.live.debounce.500ms="search"
                     placeholder="Cari kafe berdasarkan nama atau alamat..."
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B7B89F] focus:border-transparent"
                 >
             </div>
 
-            <!-- Bulk Actions -->
             @if(!empty($selectedCafes))
                 <div class="flex gap-2">
                     <button 
@@ -86,14 +81,12 @@
         </div>
     </div>
 
-    <!-- Loading State -->
     <div wire:loading.delay class="mb-4">
-        <div class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg">
+        <div class="bg-[#B7B89F]/10 border border-[#B7B89F]/30 text-[#B7B89F] px-4 py-3 rounded-lg">
             Memuat data...
         </div>
     </div>
 
-    <!-- Table -->
     <div class="bg-white rounded-lg shadow-md overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full">
@@ -103,7 +96,7 @@
                             <input 
                                 type="checkbox" 
                                 wire:model.live="selectAll"
-                                class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500"
+                                class="w-4 h-4 text-[#B7B89F] rounded focus:ring-[#B7B89F]"
                             >
                         </th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
@@ -131,7 +124,7 @@
                                     type="checkbox" 
                                     wire:model.live="selectedCafes"
                                     value="{{ $cafe->id }}"
-                                    class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500"
+                                    class="w-4 h-4 text-[#B7B89F] rounded focus:ring-[#B7B89F]"
                                 >
                             </td>
                             <td class="px-6 py-4">
@@ -178,7 +171,6 @@
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
-                                    <!-- View -->
                                     <a 
                                         wire:navigate 
                                         href="/cafes/{{ $cafe->id }}" 
@@ -192,7 +184,6 @@
                                         </svg>
                                     </a>
 
-                                    <!-- Edit -->
                                     <button 
                                         wire:click="editCafe({{ $cafe->id }})"
                                         class="text-blue-600 hover:text-blue-900 transition"
@@ -203,7 +194,6 @@
                                         </svg>
                                     </button>
 
-                                    <!-- Approve (if not approved) -->
                                     @if($cafe->status->value !== 'approved')
                                         <button 
                                             wire:click="approveCafe({{ $cafe->id }})"
@@ -217,7 +207,6 @@
                                         </button>
                                     @endif
 
-                                    <!-- Reject (if not rejected) -->
                                     @if($cafe->status->value !== 'rejected')
                                         <button 
                                             wire:click="rejectCafe({{ $cafe->id }})"
@@ -231,7 +220,6 @@
                                         </button>
                                     @endif
 
-                                    <!-- Delete -->
                                     <button 
                                         wire:click="deleteCafe({{ $cafe->id }})"
                                         wire:confirm="Hapus kafe '{{ $cafe->name }}' secara permanen?"
@@ -255,7 +243,7 @@
                                 @if($search)
                                     <button 
                                         wire:click="$set('search', '')"
-                                        class="mt-4 text-amber-600 hover:text-amber-700 font-semibold"
+                                        class="mt-4 text-[#B7B89F] hover:text-[#94957f] font-semibold"
                                     >
                                         Reset Pencarian
                                     </button>
@@ -267,14 +255,12 @@
             </table>
         </div>
 
-        <!-- Pagination -->
         <div class="px-6 py-4 border-t border-gray-200">
             {{ $cafes->links() }}
         </div>
     </div>
 
-    <!-- Form Modal -->
-@if($showFormModal)
+    @if($showFormModal)
     <div 
         class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
         x-data="{ show: @entangle('showFormModal') }"

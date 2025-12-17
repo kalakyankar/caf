@@ -51,7 +51,8 @@ class Register extends Component
 
         session()->flash('message', 'Registrasi berhasil! Selamat datang di Cafexplore.');
 
-        return $this->redirect('/', navigate: true);
+        // Pakai full page redirect agar auth langsung terbaca
+        return redirect()->to('/');
     }
 
     public function render()

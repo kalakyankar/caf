@@ -1,35 +1,31 @@
 <div class="space-y-6">
-    <!-- Welcome Header -->
-    <div class="bg-gradient-to-r from-amber-600 to-orange-600 rounded-xl shadow-lg p-6 text-white">
+    <div class="bg-[#D1BB9E] rounded-xl shadow-lg p-6 text-white">
         <h1 class="text-2xl font-bold mb-2">
             Selamat Datang, {{ auth()->user()->name }}! 👋
         </h1>
-        <p class="text-amber-100">
+        <p class="text-white/90">
             Berikut ringkasan sistem Cafexplore hari ini.
         </p>
     </div>
 
-    <!-- Statistics Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Total Cafes -->
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#D1BB9E]">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-600 font-semibold uppercase">Total Kafe</p>
                     <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_cafes'] }}</p>
                 </div>
-                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-[#D1BB9E]/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#D1BB9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                     </svg>
                 </div>
             </div>
-            <a wire:navigate href="/admin/cafes" class="text-sm text-blue-600 hover:text-blue-700 font-semibold mt-4 inline-block">
+            <a wire:navigate href="/admin/cafes" class="text-sm text-[#D1BB9E] hover:text-[#bda282] font-bold mt-4 inline-block">
                 Kelola Kafe →
             </a>
         </div>
 
-        <!-- Total Reviews -->
         <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
             <div class="flex items-center justify-between">
                 <div>
@@ -47,15 +43,14 @@
             </a>
         </div>
 
-        <!-- Total Users -->
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#D1BB9E]">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-600 font-semibold uppercase">Total User</p>
                     <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_users'] }}</p>
                 </div>
-                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-[#D1BB9E]/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#D1BB9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                     </svg>
                 </div>
@@ -65,15 +60,14 @@
             </p>
         </div>
 
-        <!-- Total Bookmarks -->
-        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-amber-500">
+        <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#D1BB9E]">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-600 font-semibold uppercase">Total Bookmark</p>
                     <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_bookmarks'] }}</p>
                 </div>
-                <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
-                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-12 h-12 bg-[#D1BB9E]/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#D1BB9E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                     </svg>
                 </div>
@@ -84,9 +78,7 @@
         </div>
     </div>
 
-    <!-- Status Overview -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Cafes by Status -->
         <div class="bg-white rounded-xl shadow-md p-6">
             <h2 class="text-lg font-bold text-gray-900 mb-4">Status Kafe</h2>
             <div class="space-y-4">
@@ -131,7 +123,6 @@
             </div>
         </div>
 
-        <!-- Reviews by Status -->
         <div class="bg-white rounded-xl shadow-md p-6">
             <h2 class="text-lg font-bold text-gray-900 mb-4">Status Review</h2>
             <div class="space-y-4">
@@ -177,7 +168,6 @@
         </div>
     </div>
 
-    <!-- Chart: Cafes by Month -->
     <div class="bg-white rounded-xl shadow-md p-6">
         <h2 class="text-lg font-bold text-gray-900 mb-4">Registrasi Kafe (6 Bulan Terakhir)</h2>
         <div class="space-y-3">
@@ -194,20 +184,18 @@
                         <span class="text-sm font-bold text-gray-900">{{ $data->total }}</span>
                     </div>
                     <div class="w-full bg-gray-200 rounded-full h-3">
-                        <div class="bg-gradient-to-r from-amber-500 to-orange-600 h-3 rounded-full transition-all duration-300" style="width: {{ $percentage }}%"></div>
+                        <div class="bg-[#D1BB9E] h-3 rounded-full transition-all duration-300" style="width: {{ $percentage }}%"></div>
                     </div>
                 </div>
             @endforeach
         </div>
     </div>
 
-    <!-- Recent Activities -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Recent Cafes -->
         <div class="bg-white rounded-xl shadow-md p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-bold text-gray-900">Kafe Terbaru</h2>
-                <a wire:navigate href="/admin/cafes" class="text-sm text-amber-600 hover:text-amber-700 font-semibold">
+                <a wire:navigate href="/admin/cafes" class="text-sm text-[#D1BB9E] hover:text-[#bda282] font-semibold">
                     Lihat Semua →
                 </a>
             </div>
@@ -242,11 +230,10 @@
             </div>
         </div>
 
-        <!-- Recent Reviews -->
         <div class="bg-white rounded-xl shadow-md p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-bold text-gray-900">Review Terbaru</h2>
-                <a wire:navigate href="/admin/reviews" class="text-sm text-amber-600 hover:text-amber-700 font-semibold">
+                <a wire:navigate href="/admin/reviews" class="text-sm text-[#D1BB9E] hover:text-[#bda282] font-semibold">
                     Lihat Semua →
                 </a>
             </div>
@@ -255,7 +242,7 @@
                     <div class="p-3 hover:bg-gray-50 rounded-lg transition">
                         <div class="flex items-center justify-between mb-2">
                             <div class="flex items-center gap-2">
-                                <div class="w-8 h-8 bg-amber-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+                                <div class="w-8 h-8 bg-[#D1BB9E] rounded-full flex items-center justify-center text-white text-sm font-semibold">
                                     {{ substr($review->user->name, 0, 1) }}
                                 </div>
                                 <span class="font-semibold text-gray-900 text-sm">{{ $review->user->name }}</span>

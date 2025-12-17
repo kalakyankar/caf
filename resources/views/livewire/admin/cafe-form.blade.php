@@ -20,7 +20,7 @@
             <!-- Name -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
-                    Nama Kafe <span class="text-red-500">*</span>
+                    Nama Kafe <span class="text-[#D1BB9E]">*</span>
                 </label>
                 <input 
                     type="text" 
@@ -29,14 +29,14 @@
                     placeholder="Contoh: Kopi Kenangan"
                 >
                 @error('name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                 @enderror
             </div>
 
             <!-- Price Range -->
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
-                    Rentang Harga <span class="text-red-500">*</span>
+                    Rentang Harga <span class="text-[#D1BB9E]">*</span>
                 </label>
                 <select 
                     wire:model="price_range"
@@ -48,7 +48,7 @@
                     @endforeach
                 </select>
                 @error('price_range')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                 @enderror
             </div>
         </div>
@@ -56,7 +56,7 @@
         <!-- Address -->
         <div>
             <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Alamat Lengkap <span class="text-red-500">*</span>
+                Alamat Lengkap <span class="text-[#D1BB9E]">*</span>
             </label>
             <textarea 
                 wire:model="address"
@@ -65,7 +65,7 @@
                 placeholder="Jl. Sudirman No. 123, Jakarta Pusat"
             ></textarea>
             @error('address')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
             @enderror
         </div>
 
@@ -81,14 +81,14 @@
                 placeholder="Ceritakan tentang kafe ini..."
             ></textarea>
             @error('description')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
             @enderror
         </div>
 
         <!-- Location (Map) -->
         <div>
             <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Lokasi di Peta <span class="text-red-500">*</span>
+                Lokasi di Peta <span class="text-[#D1BB9E]">*</span>
             </label>
             <div class="grid grid-cols-2 gap-4 mb-2">
                 <div>
@@ -99,7 +99,7 @@
                         placeholder="Latitude"
                     >
                     @error('latitude')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                     @enderror
                 </div>
                 <div>
@@ -110,7 +110,7 @@
                         placeholder="Longitude"
                     >
                     @error('longitude')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                     @enderror
                 </div>
             </div>
@@ -132,7 +132,7 @@
                     placeholder="021-12345678"
                 >
                 @error('phone')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -148,7 +148,7 @@
                     placeholder="https://example.com"
                 >
                 @error('website')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
                 @enderror
             </div>
         </div>
@@ -238,7 +238,7 @@
         <!-- Status -->
         <div>
             <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Status <span class="text-red-500">*</span>
+                Status <span class="text-[#D1BB9E]">*</span>
             </label>
             <select 
                 wire:model="status"
@@ -249,7 +249,7 @@
                 @endforeach
             </select>
             @error('status')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                <p class="mt-1 text-sm text-[#A79277]">{{ $message }}</p>
             @enderror
         </div>
 

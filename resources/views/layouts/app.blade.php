@@ -3,31 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Cafexplore' }}</title>
-    
-    <!-- Tailwind CDN -->
+    <title>Cafexplore</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Alpine.js CDN -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="resources/pics/icon.png" type="image/x-icon">
     @livewireStyles
 </head>
-<body class="antialiased bg-gray-50">
-    <!-- Navbar -->
+<style>
+  body {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+<body class="bg-gray-50">
+
+<!-- nav -->
     @include('components.navbar')
 
-    <!-- Main Content -->
+<!-- isiy -->
     <main class="min-h-screen">
         {{ $slot }}
     </main>
 
-    <!-- Footer -->
+<!-- fewternyaw -->
     @include('components.footer')
 
     @livewireScripts
-
-    <!-- Toast Notification -->
     @if (session()->has('message'))
         <div 
             x-data="{ show: true }"

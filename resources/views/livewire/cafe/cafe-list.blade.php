@@ -1,25 +1,26 @@
 <div class="min-h-screen bg-gray-50">
-    <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-amber-600 to-orange-700 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative bg-[url('/images/image1.png')] bg-cover bg-center text-white py-24">
+        
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">
-                    ☕ Temukan Kafe Favoritmu
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
+                  Temukan Kafe Favoritmu
                 </h1>
-                <p class="text-lg md:text-xl text-amber-100 mb-8">
-                    Jelajahi kafe terbaik berdasarkan fasilitas, vibes, dan review
+                <p class="text-lg md:text-xl text-amber-50 mb-8 drop-shadow-md">
+                    Jelajahi kafe di Kota Madiun berdasarkan fasilitas, vibes, dan review
                 </p>
 
-                <!-- Search Bar -->
                 <div class="max-w-2xl mx-auto">
                     <div class="relative">
                         <input 
                             type="text" 
                             wire:model.live.debounce.500ms="search"
                             placeholder="Cari kafe berdasarkan nama atau lokasi..."
-                            class="w-full px-6 py-4 rounded-full text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-amber-300 shadow-lg"
+                            class="w-full px-6 py-4 rounded-full text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-[#D1BB9E] shadow-2xl"
                         >
-                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-full font-semibold transition">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-[#D1BB9E] hover:bg-[#b5a085] text-white px-6 py-2 rounded-full font-semibold transition shadow-md">
                             Cari
                         </button>
                     </div>
@@ -28,10 +29,8 @@
         </div>
     </div>
 
-    <!-- Main Content -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col lg:flex-row gap-8">
-            <!-- Sidebar Filters (Desktop) -->
             <aside class="lg:w-64 flex-shrink-0">
                 <div class="bg-white rounded-lg shadow-md p-6 sticky top-4">
                     <div class="flex items-center justify-between mb-6">
@@ -39,21 +38,20 @@
                         @if($search || $priceRange || !empty($facilities) || !empty($vibes))
                             <button 
                                 wire:click="clearFilters"
-                                class="text-sm text-amber-600 hover:text-amber-700 font-semibold"
+                                class="text-sm text-[#D1BB9E] hover:text-[#b5a085] font-semibold"
                             >
                                 Reset
                             </button>
                         @endif
                     </div>
 
-                    <!-- Sort By -->
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-gray-700 mb-3">
                             Urutkan
                         </label>
                         <select 
                             wire:model.live="sortBy"
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D1BB9E] focus:border-transparent"
                         >
                             <option value="newest">Terbaru</option>
                             <option value="oldest">Terlama</option>
@@ -61,40 +59,38 @@
                         </select>
                     </div>
 
-<!-- Price Range -->
-<div class="mb-6">
-    <label class="block text-sm font-semibold text-gray-700 mb-3">
-        Rentang Harga
-    </label>
-    <div class="space-y-2">
-        <label class="flex items-center">
-            <input 
-                type="radio" 
-                wire:model.live="priceRange" 
-                value=""
-                name="price_range"
-                class="w-4 h-4 text-amber-600 focus:ring-amber-500"
-            >
-            <span class="ml-3 text-sm text-gray-700">Semua</span>
-        </label>
-        @foreach($priceRanges as $range)
-            <label class="flex items-center" wire:key="price-{{ $range->value }}">
-                <input 
-                    type="radio" 
-                    wire:model.live="priceRange" 
-                    value="{{ $range->value }}"
-                    name="price_range"
-                    class="w-4 h-4 text-amber-600 focus:ring-amber-500"
-                >
-                <span class="ml-3 text-sm text-gray-700">
-                    {{ $range->symbol() }} - {{ $range->label() }}
-                </span>
-            </label>
-        @endforeach
-    </div>
-</div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">
+                            Rentang Harga
+                        </label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input 
+                                    type="radio" 
+                                    wire:model.live="priceRange" 
+                                    value=""
+                                    name="price_range"
+                                    class="w-4 h-4 text-[#D1BB9E] focus:ring-[#D1BB9E]"
+                                >
+                                <span class="ml-3 text-sm text-gray-700">Semua</span>
+                            </label>
+                            @foreach($priceRanges as $range)
+                                <label class="flex items-center" wire:key="price-{{ $range->value }}">
+                                    <input 
+                                        type="radio" 
+                                        wire:model.live="priceRange" 
+                                        value="{{ $range->value }}"
+                                        name="price_range"
+                                        class="w-4 h-4 text-[#D1BB9E] focus:ring-[#D1BB9E]"
+                                    >
+                                    <span class="ml-3 text-sm text-gray-700">
+                                        {{ $range->symbol() }} - {{ $range->label() }}
+                                    </span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
 
-                    <!-- Facilities -->
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-gray-700 mb-3">
                             Fasilitas
@@ -106,7 +102,7 @@
                                         type="checkbox" 
                                         wire:model.live="facilities" 
                                         value="{{ $facility->id }}"
-                                        class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500"
+                                        class="w-4 h-4 text-[#D1BB9E] rounded focus:ring-[#D1BB9E]"
                                     >
                                     <span class="ml-3 text-sm text-gray-700">
                                         {{ $facility->icon }} {{ $facility->name }}
@@ -116,7 +112,6 @@
                         </div>
                     </div>
 
-                    <!-- Vibes -->
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-gray-700 mb-3">
                             Vibes
@@ -128,7 +123,7 @@
                                         type="checkbox" 
                                         wire:model.live="vibes" 
                                         value="{{ $vibe->id }}"
-                                        class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500"
+                                        class="w-4 h-4 text-[#D1BB9E] rounded focus:ring-[#D1BB9E]"
                                     >
                                     <span class="ml-3 text-sm text-gray-700">
                                         {{ $vibe->name }}
@@ -140,7 +135,6 @@
                 </div>
             </aside>
 
-            <!-- Mobile Filter Button -->
             <div class="lg:hidden mb-4">
                 <button 
                     @click="$dispatch('toggle-filters')"
@@ -153,9 +147,7 @@
                 </button>
             </div>
 
-            <!-- Cafe Grid -->
             <main class="flex-1">
-                <!-- Results Info -->
                 <div class="mb-6 flex items-center justify-between">
                     <p class="text-gray-600">
                         Menampilkan <span class="font-semibold">{{ $cafes->count() }}</span> dari 
@@ -163,19 +155,16 @@
                     </p>
                 </div>
 
-                <!-- Loading State -->
                 <div wire:loading.delay class="mb-4">
-                    <div class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg">
+                    <div class="bg-[#D1BB9E]/10 border border-[#D1BB9E]/30 text-[#8C7B65] px-4 py-3 rounded-lg">
                         Memuat data...
                     </div>
                 </div>
 
-                <!-- Cafe Cards Grid -->
                 @if($cafes->count() > 0)
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                         @foreach($cafes as $cafe)
                             <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                                <!-- Cafe Image -->
                                 <div class="relative h-48 bg-gray-200">
                                     @if($cafe->photos->first())
                                         <img 
@@ -191,14 +180,13 @@
                                         </div>
                                     @endif
 
-                                    <!-- Bookmark Button -->
                                     @auth
                                         <button 
                                             wire:click="toggleBookmark({{ $cafe->id }})"
                                             class="absolute top-3 right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition"
                                         >
                                             @if(auth()->user()->hasBookmarked($cafe))
-                                                <svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <svg class="w-5 h-5 text-[#D1BB9E]" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"/>
                                                 </svg>
                                             @else
@@ -209,13 +197,11 @@
                                         </button>
                                     @endauth
 
-                                    <!-- Price Badge -->
-                                    <div class="absolute bottom-3 left-3 bg-white px-3 py-1 rounded-full text-sm font-semibold text-amber-700">
+                                    <div class="absolute bottom-3 left-3 bg-white px-3 py-1 rounded-full text-sm font-semibold text-[#8C7B65]">
                                         {{ $cafe->price_range->symbol() }}
                                     </div>
                                 </div>
 
-                                <!-- Cafe Info -->
                                 <div class="p-5">
                                     <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-1">
                                         {{ $cafe->name }}
@@ -225,7 +211,6 @@
                                         📍 {{ $cafe->address }}
                                     </p>
 
-                                    <!-- Rating -->
                                     <div class="flex items-center mb-3">
                                         <div class="flex items-center">
                                             @for($i = 1; $i <= 5; $i++)
@@ -245,7 +230,6 @@
                                         </span>
                                     </div>
 
-                                    <!-- Facilities -->
                                     <div class="flex flex-wrap gap-2 mb-4">
                                         @foreach($cafe->facilities->take(3) as $facility)
                                             <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
@@ -259,11 +243,10 @@
                                         @endif
                                     </div>
 
-                                    <!-- View Button -->
                                     <a 
                                         wire:navigate 
                                         href="/cafes/{{ $cafe->id }}" 
-                                        class="block w-full text-center bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg transition"
+                                        class="block w-full text-center bg-[#D1BB9E] hover:bg-[#b5a085] text-white font-semibold py-2 rounded-lg transition"
                                     >
                                         Lihat Detail
                                     </a>
@@ -272,12 +255,10 @@
                         @endforeach
                     </div>
 
-                    <!-- Pagination -->
                     <div class="mt-8">
                         {{ $cafes->links() }}
                     </div>
                 @else
-                    <!-- Empty State -->
                     <div class="bg-white rounded-xl shadow-md p-12 text-center">
                         <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -290,7 +271,7 @@
                         </p>
                         <button 
                             wire:click="clearFilters"
-                            class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg font-semibold transition"
+                            class="bg-[#D1BB9E] hover:bg-[#b5a085] text-white px-6 py-2 rounded-lg font-semibold transition"
                         >
                             Reset Filter
                         </button>

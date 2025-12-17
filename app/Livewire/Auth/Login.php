@@ -34,12 +34,12 @@ class Login extends Component
         if (Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             session()->regenerate();
 
-            // Redirect berdasarkan role
+            // Redirect berdasarkan role dengan full page reload
             if (Auth::user()->isAdmin()) {
-                return $this->redirect('/admin/dashboard', navigate: true);
+                return redirect()->to('/admin/dashboard');
             }
 
-            return $this->redirect('/', navigate: true);
+            return redirect()->to('/');
         }
 
         $this->addError('email', 'Email atau password salah.');

@@ -1,5 +1,4 @@
 <div>
-    <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 mb-2">Kelola Koleksi</h1>
@@ -7,7 +6,7 @@
         </div>
         <button 
             wire:click="createCollection"
-            class="mt-4 md:mt-0 bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
+            class="mt-4 md:mt-0 bg-[#D1BB9E] hover:bg-[#bda282] text-white px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
         >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -16,11 +15,10 @@
         </button>
     </div>
 
-    <!-- Stats Tabs -->
     <div class="grid grid-cols-3 gap-4 mb-6">
         <button 
             wire:click="$set('statusFilter', 'all')"
-            class="p-4 rounded-lg text-left transition {{ $statusFilter === 'all' ? 'bg-amber-600 text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-gray-50' }}"
+            class="p-4 rounded-lg text-left transition {{ $statusFilter === 'all' ? 'bg-[#D1BB9E] text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-gray-50' }}"
         >
             <p class="text-sm font-semibold uppercase opacity-75">Semua</p>
             <p class="text-2xl font-bold mt-1">{{ $stats['all'] }}</p>
@@ -43,28 +41,24 @@
         </button>
     </div>
 
-    <!-- Search -->
     <div class="bg-white rounded-lg shadow-md p-4 mb-6">
         <input 
             type="text" 
             wire:model.live.debounce.500ms="search"
             placeholder="Cari koleksi berdasarkan judul atau deskripsi..."
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D1BB9E] focus:border-transparent"
         >
     </div>
 
-    <!-- Loading State -->
     <div wire:loading.delay class="mb-4">
-        <div class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg">
+        <div class="bg-[#D1BB9E]/10 border border-[#D1BB9E]/30 text-[#D1BB9E] px-4 py-3 rounded-lg">
             Memuat data...
         </div>
     </div>
 
-    <!-- Collections Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($collections as $collection)
             <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
-                <!-- Header -->
                 <div class="p-6 border-b border-gray-200">
                     <div class="flex items-start justify-between mb-3">
                         <h3 class="text-lg font-bold text-gray-900 flex-1 line-clamp-2">
@@ -89,7 +83,6 @@
                     </div>
                 </div>
 
-                <!-- Preview Cafes (Max 3) -->
                 @if($collection->cafes->count() > 0)
                     <div class="px-6 py-4 bg-gray-50">
                         <p class="text-xs font-semibold text-gray-600 mb-2 uppercase">Preview Kafe:</p>
@@ -115,13 +108,11 @@
                     </div>
                 @endif
 
-                <!-- Actions -->
                 <div class="p-4 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <!-- Edit -->
                         <button 
                             wire:click="editCollection({{ $collection->id }})"
-                            class="text-blue-600 hover:text-blue-900 transition"
+                            class="text-[#D1BB9E] hover:text-[#bda282] transition"
                             title="Edit"
                         >
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,7 +120,6 @@
                             </svg>
                         </button>
 
-                        <!-- View -->
                         @if($collection->is_published)
                             <a 
                                 wire:navigate 
@@ -145,7 +135,6 @@
                             </a>
                         @endif
 
-                        <!-- Delete -->
                         <button 
                             wire:click="deleteCollection({{ $collection->id }})"
                             wire:confirm="Hapus koleksi '{{ $collection->title }}' secara permanen?"
@@ -158,7 +147,6 @@
                         </button>
                     </div>
 
-                    <!-- Toggle Publish -->
                     <button 
                         wire:click="togglePublish({{ $collection->id }})"
                         class="px-3 py-1.5 text-sm font-semibold rounded-lg transition {{ $collection->is_published ? 'bg-gray-200 text-gray-700 hover:bg-gray-300' : 'bg-green-600 text-white hover:bg-green-700' }}"
@@ -176,14 +164,14 @@
                 @if($search)
                     <button 
                         wire:click="$set('search', '')"
-                        class="mt-4 text-amber-600 hover:text-amber-700 font-semibold"
+                        class="mt-4 text-[#D1BB9E] hover:text-[#bda282] font-semibold"
                     >
                         Reset Pencarian
                     </button>
                 @else
                     <button 
                         wire:click="createCollection"
-                        class="mt-4 bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg font-semibold transition"
+                        class="mt-4 bg-[#D1BB9E] hover:bg-[#bda282] text-white px-6 py-2 rounded-lg font-semibold transition"
                     >
                         Buat Koleksi Pertama
                     </button>
@@ -192,14 +180,12 @@
         @endforelse
     </div>
 
-    <!-- Pagination -->
     @if($collections->hasPages())
         <div class="mt-6">
             {{ $collections->links() }}
         </div>
     @endif
 
-    <!-- Editor Modal -->
     @if($showEditorModal)
         <div 
             class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"

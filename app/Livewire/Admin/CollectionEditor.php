@@ -12,24 +12,28 @@ class CollectionEditor extends Component
     public $collectionId = null;
     public $isEditing = false;
 
-    // Collection Info
+    // collection info
     public string $title = '';
     public string $slug = '';
     public string $description = '';
     public bool $is_published = false;
 
-    // Cafe Management
+    // Cafe anagement
     public array $selectedCafes = [];
     public string $cafeSearch = '';
     public array $searchResults = [];
     public bool $showCafePicker = false;
 
-    protected $rules = [
+    function $rules()
+{
+    return [
         'title' => 'required|string|max:255',
-        'slug' => 'required|string|max:255|unique:collections,slug',
+        'slug' => 'required|string|max:255|unique:collections,slug,' . $this->collectionId,
         'description' => 'nullable|string',
         'is_published' => 'boolean',
     ];
+}
+
 
     protected $messages = [
         'title.required' => 'Judul koleksi wajib diisi.',
